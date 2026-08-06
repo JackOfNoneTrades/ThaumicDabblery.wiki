@@ -1,4 +1,4 @@
-## Documentation
+## Vis Discounts
 
 Vis discounts are integer percentage points. A scripted value replaces an item's native discount; the two values are
 never added together. Aspect-specific values take precedence over the universal value for that aspect.
