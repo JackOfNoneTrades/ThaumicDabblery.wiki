@@ -3,6 +3,8 @@
 Vis discounts are integer percentage points. A scripted value replaces an item's native discount; the two values are
 never added together. Aspect-specific values take precedence over the universal value for that aspect.
 
+Negative values are also supported, incuring a penalty instead. if the discount is set to 0, the associated tooltip will be removed.
+
 ```js
 // Set a universal 5% vis discount.
 mods.thaumcraft.VisDiscount.set(<minecraft:golden_helmet>, 5);
