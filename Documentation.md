@@ -5,7 +5,7 @@ never added together. Aspect-specific values take precedence over the universal 
 
 Negative values are also supported, incuring a penalty instead. if the discount is set to 0, the associated tooltip will be removed.
 
-```js
+```zenscript
 // Set a universal 5% vis discount.
 mods.thaumcraft.VisDiscount.set(<minecraft:golden_helmet>, 5);
 
@@ -15,12 +15,26 @@ mods.thaumcraft.VisDiscount.set(<minecraft:golden_helmet>, <aspect:aer>, 12);
 
 Only equipped armor and Baubles contribute. Expanded Baubles slots beyond the original four are supported.
 
+## Thaumic Horizons self-infusion recipes
+
+Player-vat recipes can be removed or added by infusion effect ID:
+
+```zenscript
+mods.thaumichorizons.SelfInfusion.removeRecipe(10);
+mods.thaumichorizons.SelfInfusion.addRecipe(
+    "chameleonSkin", 10, 7, "alienis 8", [<minecraft:diamond>]
+);
+```
+
+`addRecipe` takes the research key, infusion ID, instability, essentia costs, and pedestal items. Use an empty research
+key for no research requirement. Replacing an existing ID also updates its Thaumonomicon recipe page. New IDs are not supported.
+
 ### Research scan gates
 
 Research can be hidden until the player completes one or more Thaumometer scans. Every `require...` call adds an
 independent requirement, so calls for the same research key are combined with **AND**.
 
-```js
+```zenscript
 // BONEBOW is revealed only after scanning both a bow and a bone.
 mods.thaumcraft.ResearchScanGates.requireItem("BONEBOW", <minecraft:bow>);
 mods.thaumcraft.ResearchScanGates.requireItem("BONEBOW", <minecraft:bone>);
