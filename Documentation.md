@@ -29,6 +29,15 @@ mods.thaumichorizons.SelfInfusion.addRecipe(
 `addRecipe` takes the research key, infusion ID, instability, essentia costs, and pedestal items. Use an empty research
 key for no research requirement. Replacing an existing ID also updates its Thaumonomicon recipe page. New IDs are not supported.
 
+The Mystic Hands integration also adds a creative-only Self item. Right-click it to apply the self-infusion directly.
+
+## Thaumcraft research edits
+
+Thaumic Dabblery makes ModTweaker's existing research movement and removal operations safe. Moving a non-virtual
+research onto an occupied position is rejected with a descriptive MineTweaker error instead of losing the entry.
+Removing research also detaches its key from parent, hidden-parent, and sibling links so the Thaumonomicon remains
+usable. Undoing the action during a script reload restores both the research and its links.
+
 ### Research scan gates
 
 Research can be hidden until the player completes one or more Thaumometer scans. Every `require...` call adds an
