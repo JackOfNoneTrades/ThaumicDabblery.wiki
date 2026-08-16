@@ -29,26 +29,6 @@ mods.thaumichorizons.SelfInfusion.addRecipe(
 `addRecipe` takes the research key, infusion ID, instability, essentia costs, and pedestal items. Use an empty research
 key for no research requirement. Replacing an existing ID also updates its Thaumonomicon recipe page. New IDs are not supported.
 
-
-Thaumic Horizons vat recipes can be replaced by infusion ID:
-
-```zenscript
-mods.thaumichorizons.SelfInfusion.removeRecipe(11);
-mods.thaumichorizons.SelfInfusion.addRecipe(
-    "thaumicdabbleryMysticBranch",
-    11,
-    10,
-    "corpus 24, spiritus 32, humanus 16, motus 16, praecantatio 64",
-    [<minecraft:cactus>]
-);
-```
-
-The arguments to `addRecipe` are the research key, infusion effect ID, instability,
-essentia costs, and pedestal items. An empty research key removes the research
-requirement. Adding a new ID only defines its recipe; Java code must still implement
-the corresponding player effect. Existing Thaumonomicon recipe pages are synchronized
-with scripted removals and replacements.
-
 The Mystic Hands integration also adds a creative-only Self item. Right-click it to apply the self-infusion directly.
 
 ## Thaumcraft research edits
