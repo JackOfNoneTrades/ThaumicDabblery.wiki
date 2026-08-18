@@ -38,6 +38,39 @@ research onto an occupied position is rejected with a descriptive MineTweaker er
 Removing research also detaches its key from parent, hidden-parent, and sibling links so the Thaumonomicon remains
 usable. Undoing the action during a script reload restores both the research and its links.
 
+### Research tab appearance
+
+The display name, background, and icon of any existing Thaumonomicon category can be replaced without removing or
+recreating the category:
+
+```zenscript
+// Apply this replacement regardless of the active language.
+mods.thaumcraft.ResearchTabs.setName("BASICS", "Fundamentals");
+
+// Or replace the name only when a specific language is active.
+mods.thaumcraft.ResearchTabs.setName("BASICS", "en_US", "Fundamentals");
+
+mods.thaumcraft.ResearchTabs.setBackground(
+    "BASICS",
+    "examplemod",
+    "textures/gui/research_background.png"
+);
+mods.thaumcraft.ResearchTabs.setIcon(
+    "BASICS",
+    "examplemod",
+    "textures/gui/research_icon.png"
+);
+```
+
+The first argument is the category ID, not its translated display name. Texture arguments are a resource domain and
+path; the referenced PNG must be supplied by a client-side mod or resource pack. Categories must already exist when
+the calls run, so place an `addTab` call before its appearance setters when creating a new category. Do not call
+ModTweaker's `addTab` for an already registered category as an overwrite workaround.
+
+All three setters are undoable. Removing a call and running `/mt reload` restores the name, background, or icon that
+was present before the script changed it. In a dedicated pack, distribute the script and its texture assets to the
+clients because the Thaumonomicon is rendered client-side.
+
 ### Research scan gates
 
 Research can be hidden until the player completes one or more Thaumometer scans. Every `require...` call adds an
