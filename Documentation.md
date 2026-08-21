@@ -15,6 +15,29 @@ mods.thaumcraft.VisDiscount.set(<minecraft:golden_helmet>, <aspect:aer>, 12);
 
 Only equipped armor and Baubles contribute. Expanded Baubles slots beyond the original four are supported.
 
+## Equipped warp and runic shielding
+
+An item's equipped warp value can be replaced with any integer, including a negative value:
+
+```zenscript
+mods.thaumcraft.WarpingGear.set(<minecraft:diamond_sword>, -5);
+```
+
+Runic shielding can be given a scripted base value, or an item can be made eligible for the Runic Shielding
+Augmentation without receiving any base shielding:
+
+```zenscript
+// Base shielding also makes the item eligible for augmentation.
+mods.thaumcraft.RunicShielding.setBase(<minecraft:diamond_chestplate>, 3);
+
+// Tag-only: starts at zero shielding but can be augmented normally.
+mods.thaumcraft.RunicShielding.enableAugmentation(<minecraft:diamond_boots>);
+```
+
+Hardening added by the infusion is combined with the scripted base. The final runic shielding value is clamped to
+zero, so a negative base never produces negative shielding. These operations are undoable and safe to use with
+`/mt reload`.
+
 ## Thaumic Horizons self-infusion recipes
 
 Player-vat recipes can be removed or added by infusion effect ID:
