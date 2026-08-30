@@ -107,6 +107,22 @@ All three setters are undoable. Removing a call and running `/mt reload` restore
 was present before the script changed it. In a dedicated pack, distribute the script and its texture assets to the
 clients because the Thaumonomicon is rendered client-side.
 
+### Research tab order
+
+Existing Thaumonomicon categories can be moved to the front in a specific order:
+
+```zenscript
+mods.thaumcraft.ResearchTabs.setOrder(["ALCHEMY", "BASICS", "ARTIFICE"]);
+```
+
+Categories named in the array appear first, in the given order. Categories not named in the array retain their
+relative order afterward, so listing every tab is optional. Every named category must already exist: place this call
+after all ModTweaker `addTab` and `removeTab` calls. Empty arrays, unknown categories, and duplicates are rejected.
+
+The order is reload-safe and is reapplied after TC4Tweaks sorts its own tab list, making the scripted order
+authoritative when both features are present. Removing the call and running `/mt reload` restores the previous order.
+Distribute the script to clients because the Thaumonomicon is rendered client-side.
+
 ### Research scan gates
 
 Research can be hidden until the player completes one or more Thaumometer scans. Every `require...` call adds an
