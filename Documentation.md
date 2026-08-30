@@ -116,12 +116,14 @@ mods.thaumcraft.ResearchTabs.setOrder(["ALCHEMY", "BASICS", "ARTIFICE"]);
 ```
 
 Categories named in the array appear first, in the given order. Categories not named in the array retain their
-relative order afterward, so listing every tab is optional. Every named category must already exist: place this call
-after all ModTweaker `addTab` and `removeTab` calls. Empty arrays, unknown categories, and duplicates are rejected.
+relative order afterward, so listing every tab is optional. Categories may be named before their ModTweaker `addTab`
+calls; missing categories are skipped until they are registered, then moved into their requested positions
+automatically. Empty arrays and duplicate category IDs are rejected.
 
 The order is reload-safe and is reapplied after TC4Tweaks sorts its own tab list, making the scripted order
-authoritative when both features are present. Removing the call and running `/mt reload` restores the previous order.
-Distribute the script to clients because the Thaumonomicon is rendered client-side.
+authoritative when both features are present. Reloading also safely skips stale ModTweaker page actions whose tab or
+research has already been removed. Removing the call and running `/mt reload` restores the previous order. Distribute
+the script to clients because the Thaumonomicon is rendered client-side.
 
 ### Research scan gates
 
