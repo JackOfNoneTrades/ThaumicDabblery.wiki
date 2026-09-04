@@ -64,7 +64,8 @@ addon's inherent casting bonus; the scripted value replaces the cap modifier bef
 
 These operations are undoable and safe to use with `/mt reload`. Thaumcraft clamps the final cost multiplier to at
 least 10%, after cap, equipment, focus, sceptre, and bracelet modifiers have been combined. Scripts must be installed
-on both the client and server so displayed and charged costs agree.
+on both the client and server so displayed and charged costs agree. When Salis Arcana's wand-part stat tooltips are
+enabled, loose wand caps also display the effective scripted discount for each primal aspect.
 
 ## Equipped warp and runic shielding
 
