@@ -15,6 +15,26 @@ mods.thaumcraft.VisDiscount.set(<minecraft:golden_helmet>, <aspect:aer>, 12);
 
 Only equipped armor and Baubles contribute. Expanded Baubles slots beyond the original four are supported.
 
+## Minimum Vis cost
+
+The `viscosts` category in `config/thaumicdabblery.cfg` controls the minimum final Vis cost for wand, staff, and sceptre
+use, including Thaumic Bases bracelets:
+
+```properties
+viscosts {
+    I:minimumVisCostPercent=10
+}
+```
+
+This integer accepts values from `0` to `100`. The default `10` preserves Thaumcraft's 10% minimum cost (a maximum
+90% discount). For example, `5` permits a 95% discount, `25` limits discounts to 75%, and `0` allows free use when the
+combined discounts reach 100%. It sets a lower bound after all applicable bonuses; it does not grant a discount.
+Both casting and arcane crafting use this limit, independently of the scripting feature toggles. Addon items that
+replace Thaumcraft's consumption calculation may require separate compatibility support.
+
+Use the same setting on the client and server. Restart after editing the config file; `/mt reload` reloads scripts,
+not this config setting. The in-game configuration menu can also apply changes.
+
 ## Wand component Vis discounts
 
 The Vis discounts supplied by wand caps can be replaced independently for each primal aspect. Cap targets use their
@@ -62,10 +82,10 @@ A casting-item rule takes precedence over the underlying cap rule for that aspec
 can therefore have different discounts even when Thaumic Bases assigns them the same cap. Bracelet rules preserve the
 addon's inherent casting bonus; the scripted value replaces the cap modifier before Thaumic Bases applies that bonus.
 
-These operations are undoable and safe to use with `/mt reload`. Thaumcraft clamps the final cost multiplier to at
-least 10%, after cap, equipment, focus, sceptre, and bracelet modifiers have been combined. Scripts must be installed
-on both the client and server so displayed and charged costs agree. When Salis Arcana's wand-part stat tooltips are
-enabled, loose wand caps also display the effective scripted discount for each primal aspect.
+These operations are undoable and safe to use with `/mt reload`. The final cost multiplier is clamped to the configured
+[minimum Vis cost](#minimum-vis-cost), which defaults to 10%, after all applicable modifiers have been combined.
+Scripts must be installed on both the client and server so displayed and charged costs agree. When Salis Arcana's
+wand-part stat tooltips are enabled, loose wand caps also display the effective scripted discount for each primal aspect.
 
 ## Equipped warp and runic shielding
 
