@@ -15,6 +15,57 @@ mods.thaumcraft.VisDiscount.set(<minecraft:golden_helmet>, <aspect:aer>, 12);
 
 Only equipped armor and Baubles contribute. Expanded Baubles slots beyond the original four are supported.
 
+## Wand component Vis discounts
+
+The Vis discounts supplied by wand caps can be replaced independently for each primal aspect. Cap targets use their
+Thaumcraft registry ID rather than the item used to craft them:
+
+```zenscript
+// Make a Thaumium cap 15% cheaper for Aer and 10% more expensive for Ignis.
+mods.thaumcraft.WandComponents.setCapVisDiscount("thaumium", <aspect:aer>, 15);
+mods.thaumcraft.WandComponents.setCapVisDiscount("thaumium", <aspect:ignis>, -10);
+```
+
+The six accepted aspects are Aer, Terra, Ignis, Aqua, Ordo, and Perditio. Positive values reduce Vis consumption and
+negative values increase it. Each aspect that is not mentioned retains the cap's native modifier. The built-in cap
+IDs are `iron`, `gold`, `thaumium`, `void`, `copper`, and `silver`; addon cap IDs work when the addon has registered
+them before scripts load. Thaumcraft registers `copper` and `silver` only when their corresponding metals are present.
+
+Fixed casting items can be targeted directly. This is primarily intended for items such as Thaumic Bases bracelets,
+where the metadata selects a complete non-modular casting device:
+
+```zenscript
+// Change only the Thaumium Bracelet (metadata 3).
+mods.thaumcraft.WandComponents.setCastingVisDiscount(
+    <thaumicbases:castingBracelet:3>,
+    <aspect:aer>,
+    20
+);
+
+// A wildcard applies to every bracelet variant unless a specific metadata overrides it.
+mods.thaumcraft.WandComponents.setCastingVisDiscount(
+    "thaumicbases:castingBracelet",
+    <aspect:ordo>,
+    5
+);
+
+// Registry-name form for addons whose item brackets are unavailable when scripts compile.
+mods.thaumcraft.WandComponents.setCastingVisDiscount(
+    "thaumicbases:castingBracelet",
+    11,
+    <aspect:perditio>,
+    25
+);
+```
+
+A casting-item rule takes precedence over the underlying cap rule for that aspect. Different bracelet metadata values
+can therefore have different discounts even when Thaumic Bases assigns them the same cap. Bracelet rules preserve the
+addon's inherent casting bonus; the scripted value replaces the cap modifier before Thaumic Bases applies that bonus.
+
+These operations are undoable and safe to use with `/mt reload`. Thaumcraft clamps the final cost multiplier to at
+least 10%, after cap, equipment, focus, sceptre, and bracelet modifiers have been combined. Scripts must be installed
+on both the client and server so displayed and charged costs agree.
+
 ## Equipped warp and runic shielding
 
 An item's equipped warp value can be replaced with any integer, including a negative value:
