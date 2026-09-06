@@ -112,9 +112,11 @@ wand has its own ordinary crafting recipe and is not affected. Bracelet recipes 
 edit them using ModTweaker's existing arcane/infusion recipe operations. Infusion recipes use essentia, not stored Vis.
 Thaumcraft also derives some wand item aspects from component crafting costs, so those can change too.
 
-Costs must be between 0 and 21845. A change is rejected if combining it with any currently registered counterpart
-would exceed 32767 after sceptre scaling: Thaumcraft also stores assembly cost in item metadata. If reducing both
-parts before a larger increase, apply the reductions first.
+Costs must be between 0 and 32767. Cap and core edits are accepted independently: unrelated components,
+including creative-only ones, do not restrict them and are not modified automatically. Thaumcraft also stores
+assembly cost in item metadata, so an actual assembly recipe is unavailable if its combined cost exceeds 32767.
+The additional ×1.5 check applies only to sceptre recipes, not wand/staff recipes. Unsafe combinations produce
+no crafting output; they do not prevent scripts from loading or other combinations from being crafted.
 
 ### Capacity
 
@@ -190,6 +192,7 @@ WandComponents.setCastingPotency("thaumicbases:castingBracelet", 0, 1);
 
 Sets the innate bonus, from 0 through 32767, added to the focus's own Potency upgrades. A value of 0 removes the
 native +1 rune bonus where present; it does not remove the focus's upgrades or change rune visuals.
+A zero bonus adds no Potency tooltip line, and Salis Arcana's obsolete native +1 description is still removed.
 This is not a new Focal Manipulator upgrade and does not alter saved focus NBT. Foci that ignore Thaumcraft's
 Potency getter may not benefit; other addon bonuses and special casting behavior are outside this feature's scope.
 
