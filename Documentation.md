@@ -53,6 +53,11 @@ mods.thaumcraft.Aspects.set(<minecraft:clock>, "tempus 4");
 // an optional english description override
 game.setLocalization("en_US", "tc.aspect.tempus", "Time, Moment, Eternity");
 ```
+In order to add a hint message to the Thaumometer when the aspect is still unknown, use something like this
+```
+//Displays for the aspect with the ID tempus "To understand this you need to study _the passage of time_"
+game.setLocalization("en_US", "tc.aspect.help.tempus", "the passage of time");
+```
 
 These are real aspects: normal research-table combinations, discovery, essentia containers and centrifuge
 decomposition use their registered components. Registration alone does not assign item values or add recipes or
