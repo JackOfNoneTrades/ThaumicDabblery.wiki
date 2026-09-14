@@ -191,3 +191,20 @@ Concilium variants that require missing addons are not made available by these o
 Assembled-item capacity tooltips use the effective capacity. Scripted innate Potency and regeneration are shown on
 casting items and loose cores. Salis Arcana's loose-part numeric costs/capacities read the updated component values;
 its obsolete base-TC regeneration and +1 rune descriptions are removed when replaced by scripted abilities.
+
+## Salis Arcana bracelet replacement fix
+
+Thaumic Bases and Thaumic Concilium bracelets cannot be used as inputs to Salis Arcana's wand cap or core
+replacement recipes. Their automatically generated replacement recipes are also excluded from NEI when
+Aspect Recipe Index is installed. This applies to every bracelet variant and requires no ZenScript calls.
+
+Bracelets are fixed casting items: their metadata selects the bracelet variant. Salis's ordinary wand replacement
+logic writes the assembly cost into that same field, which can change the bracelet variant instead of its components.
+The fix rejects those inputs before they can produce an output.
+
+Normal wands, staffs and sceptres retain component replacement. Bracelets can still power the Arcane Workbench,
+cast spells, and receive the scripted stat overrides documented above. Existing bracelet crafting recipes are not
+removed. The fix does not attempt to repair bracelets already altered by a replacement recipe.
+
+The integration covers Salis Arcana 1.1.71-GTNH and upstream v2.6.0. It is inactive when Salis Arcana is absent;
+the NEI guard is client-only and does not require NEI on a dedicated server.
