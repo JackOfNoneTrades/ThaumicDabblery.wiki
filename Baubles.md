@@ -70,9 +70,12 @@ previously moved baubles after a restart. Keep the mod installed while recoverin
 
 ### Witching Gadgets compatibility
 
-The Baubles Expanded-aware GTNH Witching Gadgets implementation is supported; tested with 1.8.49-GTNH.
-Its special integration is detected separately, so legacy non-Expanded Witching Gadgets layouts do not receive
-these version-specific mixins.
+Both Witching Gadgets layouts are supported: GTNH (1.8.49/1.8.51-GTNH), and the original 1.1.10 and
+KryptonCaptain 1.2.9 releases with Traveller's Gear 1.16.6. The mod detects the layout and selects its hooks
+accordingly. Both GTNH and CurseForge ModTweaker work with either layout.
+
+Item metadata can differ between releases: the sniper ring is `WitchingGadgets:item.WG_Baubles:5`
+in KryptonCaptain 1.2.9, but `:6` in original/GTNH WG. Use the item from your installed version in scripts.
 
 - Double-jump charms and haste vambraces are found in any Baubles slot.
 - Sniper-ring zoom and the bow movement bonus work from any slot; this also corrects WG's old title-item metadata check.
@@ -81,6 +84,17 @@ these version-specific mixins.
 - Equipped focus-pouch containers search all slots. Storage updates synchronize the actual pouch/cloak object,
   without copying its contents over a different same-metadata item in the belt slot or the player's hand.
 - Raven cloak/kama glide toggles send the actual equipped slot, including the client keybind path.
+
+On original/KryptonCaptain WG, use **Traveller's Gear's active-abilities wheel** for moved cloak/kama
+storage, spectral activation and raven glide toggles. Native Traveller's Gear equipment remains functional;
+these scripts only change Baubles slot assignments, not Traveller's Gear slots. Loose cloaks gain the
+callbacks needed to retain their effects when scripted into bauble slots. Their native Traveller's Gear
+placement remains available. Expanded-slot ability/event IDs no longer overlap Traveller's Gear's inventory IDs.
+
+Legacy WG does not automatically create the GTNH fork's extra Baubles slots. To use slots beyond the default
+amulet/ring/ring/belt, configure Baubles Expanded's `manualSlotSelection` and `slotTypeOverrides` in `Baubles.cfg`.
+Enable `showUnusedSlots` if needed to display slot types with no natively registered items. This compatibility
+does not change your slot layout automatically or require Traveller's Gear for the GTNH WG build.
 
 This feature makes items wearable, not automatically useful or visibly rendered on a new body part.
 Ordinary items gain no armor protection, bauble effects, or worn model just from their slot assignment.
