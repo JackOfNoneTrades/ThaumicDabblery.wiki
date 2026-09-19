@@ -4,6 +4,7 @@
 > For normal play, use the mod jar without a `-dev` or `-sources` suffix.
 
 - [Baubles Expanded slots](Baubles)
+- [Champion mobs](Champion-Mobs)
 - [Custom aspects](Custom-Aspects)
 - [Vis discounts and minimum cost](Vis-Costs)
 - [Wand components and bracelets](Wand-Components)
