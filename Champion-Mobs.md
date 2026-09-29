@@ -3,7 +3,9 @@
 
 # Champion mobs
 
-Configure `features.championmobs` in `config/thaumicdabblery.cfg`. This feature is **disabled by default**.
+Configure `features.championmobs` in `config/thaumicdabblery.cfg`. **`applyCustomRules` controls customization,
+not champion spawning.** Leave it `false` (the default) for Thaumcraft's normal champion behavior. Set it to `true`
+to apply the eligibility lists and chance settings below.
 It is controlled by the server (including the integrated server in singleplayer) and requires no ZenScript.
 Both GTNH and original CurseForge ModTweaker are compatible; the champion feature itself does not depend on either.
 
@@ -13,7 +15,7 @@ make newly checked withers champions:
 ```properties
 features {
     championmobs {
-        B:enabled=true
+        B:applyCustomRules=true
         S:mode=whitelist
         B:includeExistingWhitelist=true
         D:baseChancePercent=5.0
@@ -29,6 +31,7 @@ features {
 
 Edit the existing section; do not add a second `features` block to a generated config. Restart after editing the
 file. In-game config changes also apply to subsequent checks, not to mobs already checked.
+The former `enabled` key is removed without migration; set `applyCustomRules=true` to apply your custom rules.
 
 ## Eligibility
 
@@ -61,7 +64,7 @@ weight bonuses and environmental adjustments are retained, and the final chance 
 
 Consequently, a base chance of 0 may still produce champions where bonuses apply, and 100 may be reduced by
 difficulty. Use `alwaysChampions` for a real guarantee. Random conversions retain the minimum **10 base health
-points (five hearts)**; guaranteed entries bypass it. `enabled=false` restores the original Thaumcraft logic,
+points (five hearts)**; guaranteed entries bypass it. `applyCustomRules=false` restores the original Thaumcraft logic,
 not a world-wide ban on champions.
 
 Thaumcraft still selects the champion modifier, buffs, names, particles and drops. TC4Tweaks' champion stat
