@@ -3,6 +3,7 @@
 - [Baubles Expanded slots](Baubles)
 - [Champion mobs](Champion-Mobs)
 - [Custom aspects](Custom-Aspects)
+- [Gadomancy Aura Pylon effects](Aura-Pylon)
 - [Vis discounts and minimum cost](Vis-Costs)
 - [Wand components and bracelets](Wand-Components)
 - [Equipped warp and runic shielding](Equipment-Stats)

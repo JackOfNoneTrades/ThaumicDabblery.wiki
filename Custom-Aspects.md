@@ -68,8 +68,9 @@ game.setLocalization("en_US", "tc.aspect.help.tempus", "the passage of time");
 
 These are real aspects: normal research-table combinations, discovery, essentia containers and centrifuge
 decomposition use their registered components. Registration alone does not assign item values or add recipes or
-research. New primal aspects, replacement/removal of existing aspects, and extra spell effects are not supported.
-Addons that maintain their own fixed aspect lists may need separate compatibility work.
+research. New primal aspects and replacement/removal of existing aspects are not supported. Registration does not
+add spell effects. With Gadomancy installed, use [Aura Pylon scripts](Aura-Pylon) to assign potion effects to the new
+aspect. Addons that maintain their own fixed aspect lists may need separate compatibility work.
 
 Duplicate IDs and component pairs are rejected, including reversed pairs. **Magic Bees already adds `tempus`
 using Ordo + Vacuos**: use its existing aspect instead of the definition above when that integration is enabled.
