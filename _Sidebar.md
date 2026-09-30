@@ -10,5 +10,6 @@
 - [Thaumic Horizons self-infusion recipes](Self-Infusions)
 - [Research edits, tabs and scan gates](Research)
 - [Focus upgrades](Focus-Upgrades)
+- [Debug commands](Debug-Commands)
 
 [Releases and snapshots](https://github.com/JackOfNoneTrades/ThaumicDabblery/releases)

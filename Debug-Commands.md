@@ -1,0 +1,25 @@
+# Debug commands
+
+## Complete all item and entity scans
+
+```text
+/td scanall
+/td scanall PlayerName
+```
+
+`/thaumicdabblery` is the full command name. Requires operator permission level 2, or cheats in singleplayer. Omit the player name to apply it to yourself. The server console must specify an online player.
+
+The command:
+
+- Marks all items, blocks and entities as scanned, including item metadata and entity variants.
+- Discovers every registered aspect, including concealed custom primals, with **zero additional research points**. Existing points stay unchanged.
+- Reveals hidden/lost research with native item, entity or aspect scan triggers, and satisfies Thaumic Dabblery's scripted scan gates.
+- Makes item aspects available in scan tooltips and fills the Thaumonomicon's aspect source lists in the background.
+
+Research revealed by scanning still needs to be completed normally. Nodes and other phenomena keep their normal scan behavior. This does not spawn entities, simulate individual scans or send a popup for every discovery.
+
+Changes apply only to the selected player and persist across reconnects and restarts. A compact saved marker covers all item/entity scan identities, including variants encountered later. Rerun the command after adding new aspect definitions or scan-gate requirements. Repeating it does not award points.
+
+The Thaumonomicon source lists use Thaumcraft's item catalog, so variants absent from that catalog cannot be listed even though they count as scanned. Large packs may take a while to fill the lists; an open aspect page updates as items are indexed.
+
+Works with GTNH and CurseForge ModTweaker. The command itself does not require MineTweaker or ModTweaker.
