@@ -9,8 +9,17 @@
 
 Thaumic Dabblery makes ModTweaker's existing research movement and removal operations safe. Moving a non-virtual
 research onto an occupied position is rejected with a descriptive MineTweaker error instead of losing the entry.
-Removing research also detaches its key from parent, hidden-parent, and sibling links so the Thaumonomicon remains
-usable. Undoing the action during a script reload restores both the research and its links.
+Removing research detaches every occurrence of its key from parent, hidden-parent, and sibling links, including
+duplicate references. Removing a tab applies the same cleanup to every research on that tab before deleting it:
+
+```zenscript
+mods.thaumcraft.Research.removeTab("TAB_KEY");
+```
+
+Links from research on other tabs are cleaned up too. This also applies to `removeResearch` and `orphanResearch`.
+Undoing an action during `/mt reload` restores the original link arrays, including their order and duplicates;
+removed research and tabs are restored by their removal actions. Works with GTNH and CurseForge ModTweaker.
+This cleanup covers research dependency links; it does not remove recipes or rewrite their research requirements.
 
 ### Furnace recipe pages
 
