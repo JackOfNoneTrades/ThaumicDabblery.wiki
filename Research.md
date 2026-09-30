@@ -12,6 +12,41 @@ research onto an occupied position is rejected with a descriptive MineTweaker er
 Removing research also detaches its key from parent, hidden-parent, and sibling links so the Thaumonomicon remains
 usable. Undoing the action during a script reload restores both the research and its links.
 
+### Furnace recipe pages
+
+Add a native smelting page to existing or custom research with either GTNH ModTweaker or CurseForge ModTweaker 0.9.6:
+
+```zenscript
+// Existing recipe: iron ore -> iron ingot.
+mods.thaumcraft.Research.addFurnacePage("MY_RESEARCH", <minecraft:iron_ore>);
+```
+
+The second argument is the **furnace input**, unlike other ModTweaker recipe-page methods which take an output.
+The research must already exist. Put these calls in ordinary `scripts/*.zs` files.
+For a new recipe, register the recipe before adding its page:
+
+```zenscript
+furnace.addRecipe(<minecraft:cookie> * 2, <minecraft:bowl>, 0.5);
+mods.thaumcraft.Research.addFurnacePage("MY_RESEARCH", <minecraft:bowl>);
+```
+
+Each call appends one page using Thaumcraft's existing smelting graphic, item tooltips and recipe links.
+Pass a single concrete item stack, with an explicit metadata value if needed. Wildcard metadata and input counts
+other than one are rejected. Multiple inputs producing the same output can have separate pages.
+This displays an ordinary furnace recipe; it does not make smelting require completed research or display machine
+recipes or Infernal Furnace bonus outputs. Furnace matching retains its normal NBT limitations.
+
+Missing research or recipes produce a MineTweaker error without adding a blank page. If later script statements
+replace a smelting result, the page's output reference is refreshed after scripts finish. If the recipe is removed,
+the affected page is removed with an error. No changes are made to native or other mods' pages.
+
+`/mt reload` undoes and reapplies the page calls. Removing a call removes its page; use the existing
+`mods.thaumcraft.Research.clearPages("MY_RESEARCH")` before page calls to rebuild all pages for that research.
+Distribute the scripts through your normal client/server MineTweaker setup.
+
+The [complete demo script](https://github.com/JackOfNoneTrades/ThaumicDabblery/blob/master/tests/obfuscated/manual-furnace-pages.zs)
+adds a **Furnace Demo** tab with automatically unlocked **Baked Treats** research and the bowl-to-cookies recipe.
+
 ### Research tab appearance
 
 The display name, background, and icon of any existing Thaumonomicon category can be replaced without removing or
