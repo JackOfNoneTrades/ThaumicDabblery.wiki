@@ -33,3 +33,5 @@ Chameleon Skin: 10
 Mystic Hands: 11
 
 The Mystic Hands integration also adds a creative-only Self item. Right-click it to apply the self-infusion directly.
+
+For mob upgrades and transformations, see [creature infusion recipes](Creature-Infusions).
