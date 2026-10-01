@@ -31,7 +31,17 @@ removes a single prerequisite. See [individual prerequisites](Research#individua
 
 **Swap positions with...** lets you select another entry, including on another tab. Both entries exchange their positions and tabs in one undo step. Their keys, pages, properties and relationships stay with their respective entries.
 
-**Properties...** offers independent checkboxes for **Lost**, **Hidden**, **Secondary**, **Round** and **Spiky**. Round and Spiky can be enabled together. These apply the corresponding Thaumcraft flags; Hidden is distinct from Concealed, and neither Hidden nor Lost creates scan triggers. The editor keeps such entries visible, with `L` and `H` badges. `V` marks virtual entries.
+**Properties...** offers independent checkboxes for **Lost**, **Hidden**, **Secondary**, **Round**, **Spiky** and **Virtual**. Round and Spiky can be enabled together. These apply the corresponding Thaumcraft flags; Hidden is distinct from Concealed, and neither Hidden nor Lost creates scan triggers. The editor keeps such entries visible, with `L` and `H` badges. `V` marks virtual entries.
+
+**Virtual** removes the entry from the normal research map while keeping the research registered. It remains
+visible and editable in the editor. Turning Virtual off uses a nearby free spot if its current position is
+occupied by non-virtual research. The flag and any resulting move are saved and undone together.
+
+**Properties... → Forbidden knowledge** opens a number field for the warp amount attached to this research.
+Enter a non-negative whole number and choose **Apply** (or press Enter); **0** clears the amount.
+**Cancel** or Escape discards the input. This changes the research's warp value without changing any player's
+existing warp or research completion. It supports undo/redo and saves one final
+`ResearchEditor.warp("RESEARCH_KEY", amount);` call, applied after ordinary scripts.
 
 **Delete research** immediately removes the entry and every incoming parent, hidden-parent and sibling link, including duplicates. Children remain in the tree. Recipe research requirements are unchanged. Use Undo to restore the entry and its original links.
 
