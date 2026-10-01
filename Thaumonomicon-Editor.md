@@ -24,6 +24,9 @@ All research and tabs are visible in the editor, including undiscovered, hidden 
 
 **Parents...** lists normal and hidden prerequisite links. Choose **Add parent...**, then click a research entry. You can switch tabs to pick a parent from another tab. Select an existing parent in the list to replace it, remove it, or toggle **Hidden link**. Hidden prerequisite links appear dashed in the editor. Self-links, duplicate additions and new prerequisite cycles are rejected; unrelated existing parents remain intact.
 
+For ordinary scripts, `Research.addPrereq` can also change an existing link's visibility, and `Research.removePrereq`
+removes a single prerequisite. See [individual prerequisites](Research#individual-prerequisites).
+
 **Move to tab...** dims the research canvas and asks you to select a destination tab. Clicking a tab moves the entry and focuses it there. It keeps its coordinates if possible, otherwise it uses the nearest free grid ring.
 
 **Swap positions with...** lets you select another entry, including on another tab. Both entries exchange their positions and tabs in one undo step. Their keys, pages, properties and relationships stay with their respective entries.

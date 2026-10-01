@@ -23,6 +23,32 @@ Undoing an action during `/mt reload` restores the original link arrays, includi
 removed research and tabs are restored by their removal actions. Works with GTNH and CurseForge ModTweaker.
 This cleanup covers research dependency links; it does not remove recipes or rewrite their research requirements.
 
+### Individual prerequisites
+
+With Thaumic Dabblery installed, ModTweaker's `addPrereq` sets the visibility of an existing prerequisite
+or adds it if absent. The first key is the research being unlocked; the second is its prerequisite.
+
+```zenscript
+// Require PARENT to unlock CHILD, without drawing their connection in the normal book.
+mods.thaumcraft.Research.addPrereq("CHILD", "PARENT", true);
+
+// Make that same prerequisite visible instead.
+mods.thaumcraft.Research.addPrereq("CHILD", "PARENT", false);
+
+// Remove only this prerequisite, whether visible or hidden.
+mods.thaumcraft.Research.removePrereq("CHILD", "PARENT");
+```
+
+These are alternative operations; if used together, the last call determines the result.
+Changing visibility removes the opposite version and leaves one copy of the selected link.
+Removal deletes all copies of that prerequisite from both lists. Other prerequisites and sibling links
+are preserved. Hiding a connection still requires the parent research; removing it removes that requirement.
+
+The child research must exist when the call runs. Removing a link that is absent does nothing, and can
+also clean up a link to a parent that no longer exists. Both operations support `/mt reload`, restoring
+the original lists, order and duplicates when the script is removed. Works with CurseForge and GTNH ModTweaker.
+In the [editor](Thaumonomicon-Editor), use **Parents...**, select a parent, then **Hidden link** or **Remove parent**.
+
 ### Furnace recipe pages
 
 Add a native smelting page to existing or custom research with either GTNH ModTweaker or CurseForge ModTweaker 0.9.6:
