@@ -23,3 +23,11 @@ Changes apply only to the selected player and persist across reconnects and rest
 The Thaumonomicon source lists use Thaumcraft's item catalog, so variants absent from that catalog cannot be listed even though they count as scanned. Large packs may take a while to fill the lists; an open aspect page updates as items are indexed.
 
 Works with GTNH and CurseForge ModTweaker. The command itself does not require MineTweaker or ModTweaker.
+
+## Toggle Thaumonomicon edit mode
+
+```text
+/td edit
+```
+
+Toggles editing for the next time you open the Thaumonomicon. Requires MineTweaker, ModTweaker and a single-player world with cheats. Refused on servers and in worlds shared over LAN. See [Thaumonomicon editor](Thaumonomicon-Editor) for the controls and generated script file.

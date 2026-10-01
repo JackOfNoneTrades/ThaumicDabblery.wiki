@@ -13,5 +13,6 @@
 - [Thaumic Horizons self-infusion recipes](Self-Infusions)
 - [Thaumic Horizons creature infusion recipes](Creature-Infusions)
 - [Research edits, tabs and scan gates](Research)
+- [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
 - [Debug commands](Debug-Commands)

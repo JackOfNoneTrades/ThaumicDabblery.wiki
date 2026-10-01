@@ -1,0 +1,57 @@
+# Thaumonomicon editor
+
+Edit the stock Thaumonomicon map in place to arrange an existing research tree and save the changes as MineTweaker scripts. The book keeps its normal tabs, background, research icons and frames; edit mode adds a toolbar, selection highlights and context menus. Requires MineTweaker and either CurseForge or GTNH ModTweaker.
+
+## Entering and leaving edit mode
+
+Run `/td edit` (or `/thaumicdabblery edit`) in a single-player world, then open the Thaumonomicon. The command toggles a state, so the book does not need to be open when you run it. Like the other `/td` commands, it requires cheats.
+
+Alternatively, assign **Toggle Thaumonomicon Edit Mode (book only)** under **Controls > Thaumic Dabblery**. This binding is unbound by default and only works inside the Thaumonomicon. It also works while viewing a research page.
+
+Closing the book keeps edit mode enabled for the next opening. **Done**, the bound key inside the editor, or `/td edit` switches it off. Disconnecting also switches it off. Editing is refused on dedicated servers, remote multiplayer connections and worlds shared over LAN.
+
+All research and tabs are visible in the editor, including undiscovered, hidden and lost entries and tabs behind research gates. Editing does not discover research, complete it, or award or spend research points.
+
+## Moving and selecting
+
+- **Left-click** selects an entry. **Left-drag** moves it on the research grid. A preview shows the destination and coordinates; one completed drag is one undo step.
+- Occupied destinations turn red and reject the drop. Use **Swap positions with...** to exchange entries.
+- Drag empty space to pan. The mouse wheel scrolls the map vertically; scrolling over the tabs switches between tab pages. The toolbar also shows page arrows when needed.
+- **Right-click** an entry to open its context menu. Its name and internal research key identify the selected entry. When entries overlap, **Entries at this position...** lets you select one of them.
+- **Escape** cancels the current drag, menu or target selection. Otherwise it closes the book.
+
+## Context menu
+
+**Parents...** lists normal and hidden prerequisite links. Choose **Add parent...**, then click a research entry. You can switch tabs to pick a parent from another tab. Select an existing parent in the list to replace it, remove it, or toggle **Hidden link**. Hidden prerequisite links appear dashed in the editor. Self-links, duplicate additions and new prerequisite cycles are rejected; unrelated existing parents remain intact.
+
+**Move to tab...** dims the research canvas and asks you to select a destination tab. Clicking a tab moves the entry and focuses it there. It keeps its coordinates if possible, otherwise it uses the nearest free grid ring.
+
+**Swap positions with...** lets you select another entry, including on another tab. Both entries exchange their positions and tabs in one undo step. Their keys, pages, properties and relationships stay with their respective entries.
+
+**Properties...** offers independent checkboxes for **Lost**, **Hidden**, **Secondary**, **Round** and **Spiky**. Round and Spiky can be enabled together. These apply the corresponding Thaumcraft flags; Hidden is distinct from Concealed, and neither Hidden nor Lost creates scan triggers. The editor keeps such entries visible, with `L` and `H` badges. `V` marks virtual entries.
+
+**Delete research** immediately removes the entry and every incoming parent, hidden-parent and sibling link, including duplicates. Children remain in the tree. Recipe research requirements are unchanged. Use Undo to restore the entry and its original links.
+
+## Undo, redo and saving
+
+The toolbar has **Undo** and **Redo** buttons, with action descriptions on hover. Shortcuts are **Ctrl/Cmd+Z**, **Ctrl/Cmd+Shift+Z**, and **Ctrl+Y**. A new edit clears redo. The last 100 changes remain available until you disconnect or reload scripts; closing the book preserves them. Panning and switching tabs do not add history entries.
+
+Every completed edit, undo and redo saves automatically to:
+
+```text
+scripts/thaumicdabblery_research_editor.zs
+```
+
+This file applies to the entire local modpack, across worlds. Keep it with the pack's other scripts.
+
+The file describes the final differences from the ordinary mod and script definitions:
+
+- Moving the same entry repeatedly produces one move definition.
+- Returning an entry or flag to its original state removes that override.
+- Reparenting repeatedly produces one final parent list.
+- Deleting an entry replaces its earlier move and property edits with a deletion.
+- Undo and redo also update the file.
+
+The generated `mods.thaumicdabblery.ResearchEditor` declarations are collected and applied together after ordinary scripts finish. This supports occupied-position swaps and does not depend on alphabetical file ordering. Existing saved overrides are reapplied on startup and script reload; reopening the editor continues editing the same final layout.
+
+The toolbar shows **Saved** after a successful write. If saving fails, the change is not applied. Writes replace the file atomically. If another program changes or deletes the file after scripts load, the editor refuses to overwrite it: close the book, resolve the external changes, and reload scripts before continuing. The editor does not rewrite other script files.
