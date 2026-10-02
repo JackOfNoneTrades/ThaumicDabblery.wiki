@@ -84,6 +84,42 @@ edited or removed. Do not rename/remove aspect IDs used by an existing world: st
 reference those IDs. Back up the world before making such changes.
 
 
+## Scan-gated compound aspects
+
+To require scanning before a player can discover a custom compound aspect, add a final `true` argument to
+`CustomAspects.register`. Omitting it or passing `false` keeps normal discovery behavior.
+
+```zenscript
+// config/thaumicdabblery/aspects/dementia.zs
+import mods.thaumcraft.CustomAspects;
+
+CustomAspects.register(
+    "dementia", 0x72558A, "mypack:textures/aspects/dementia.png",
+    "cognitio", "perditio", "Dementia", true
+);
+```
+
+Choose a component pair that is not already used by another aspect in your pack. Assign Dementia to an obtainable
+item in an ordinary script, for example:
+
+```zenscript
+// scripts/dementia.zs
+mods.thaumcraft.Aspects.set(<minecraft:paper>, "dementia 4");
+```
+
+Until that player successfully scans an item containing Dementia, research-table combinations are refused with a
+message. Neither personal research points nor table bonus points are spent. Other normal Thaumcraft knowledge APIs
+cannot reveal it either. After discovery, combining and other point sources work normally, even if the player
+spends all their Dementia points. The aspect keeps its component recipe and normal essentia decomposition. This gates research knowledge; it does not
+prevent producing or using its essentia in recipes.
+
+The usual scan prerequisites still apply: the player must know the compound's parents, and unknown compounds
+elsewhere on the seed item can block the entire scan. Block/item scans and dropped-item scans qualify; mob and aura-node
+scans do not unlock it. Previously scanned items can be scanned again to reveal an unknown gated aspect.
+Discovery is per player, survives saving/loading, and synchronizes to clients. Existing saved discovery is retained.
+Changing this startup option requires restarting both client and server. As with hidden primals, mods that directly
+edit Thaumcraft's knowledge maps can bypass the gate.
+
 ## Primal aspects
 
 Use `registerPrimal(tag, color, image, description, hiddenUntilScanned)` in the same startup directory:
