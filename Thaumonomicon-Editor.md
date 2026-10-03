@@ -65,7 +65,23 @@ The file describes the final differences from the ordinary mod and script defini
 - Deleting an entry replaces its earlier move and property edits with a deletion.
 - Undo and redo also update the file.
 
-The generated `mods.thaumicdabblery.ResearchEditor` declarations are collected and applied together after ordinary scripts finish. This supports occupied-position swaps and does not depend on alphabetical file ordering. Existing saved overrides are reapplied on startup and script reload; reopening the editor continues editing the same final layout.
+`mods.thaumicdabblery.ResearchEditor` declarations in regular scripts are collected and applied together after
+ordinary script operations finish. They become the editor's baseline. Declarations in
+`scripts/thaumicdabblery_research_editor.zs` apply afterward as editable overrides, regardless of alphabetical
+file ordering. Each batch supports occupied-position swaps. Both layers are reapplied on startup and script reload;
+reopening the editor continues editing the same final layout.
+
+To finish one batch and start another:
+
+1. Close the editor and move the completed `ResearchEditor.*` calls into a regular `.zs` script. Keep the
+   `import mods.thaumicdabblery.ResearchEditor;` line in that script if the calls use the short name.
+2. Clear the moved declarations from `thaumicdabblery_research_editor.zs`. It can be completely empty.
+3. Reload scripts, then reopen the editor.
+
+The exported changes now belong to the baseline and will not reappear in the managed file. New changes to an
+exported property save only its new override; returning to the exported value removes that override. Undo affects
+new editor changes, while the regular script stays untouched. Keep both halves of a position swap in the same
+batch so each batch describes a valid layout.
 
 The toolbar shows **Saved** after a successful write. If saving fails, the change is not applied. Writes replace the file atomically. If another program changes or deletes the file after scripts load, the editor refuses to overwrite it: close the book, resolve the external changes, and reload scripts before continuing. The editor does not rewrite other script files.
 
