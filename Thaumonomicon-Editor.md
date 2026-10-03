@@ -68,3 +68,9 @@ The file describes the final differences from the ordinary mod and script defini
 The generated `mods.thaumicdabblery.ResearchEditor` declarations are collected and applied together after ordinary scripts finish. This supports occupied-position swaps and does not depend on alphabetical file ordering. Existing saved overrides are reapplied on startup and script reload; reopening the editor continues editing the same final layout.
 
 The toolbar shows **Saved** after a successful write. If saving fails, the change is not applied. Writes replace the file atomically. If another program changes or deletes the file after scripts load, the editor refuses to overwrite it: close the book, resolve the external changes, and reload scripts before continuing. The editor does not rewrite other script files.
+
+If the editor shows **Save failed**, the edit was not applied. File-system errors show a short message in the book;
+the full exception, paths and underlying reason are recorded in `logs/fml-client-latest.log`. A changing
+`.research-editor-<number>.tmp` filename is the temporary file used for safe saving, not a research ID.
+Older snapshots could leave script files open after reload, preventing Windows from replacing the editor script
+until the handle was released. Update to a snapshot containing the script-sync handle fix.
