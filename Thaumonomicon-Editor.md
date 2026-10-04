@@ -31,11 +31,24 @@ removes a single prerequisite. See [individual prerequisites](Research#individua
 
 **Swap positions with...** lets you select another entry, including on another tab. Both entries exchange their positions and tabs in one undo step. Their keys, pages, properties and relationships stay with their respective entries.
 
-**Properties...** offers independent checkboxes for **Lost**, **Hidden**, **Secondary**, **Round**, **Spiky** and **Virtual**. Round and Spiky can be enabled together. These apply the corresponding Thaumcraft flags; Hidden is distinct from Concealed, and neither Hidden nor Lost creates scan triggers. The editor keeps such entries visible, with `L` and `H` badges. `V` marks virtual entries.
+**Properties...** offers independent checkboxes for **Lost**, **Hidden**, **Secondary**, **Round**, **Spiky**, **Virtual** and **AutoUnlock**. Round and Spiky can be enabled together. These apply the corresponding Thaumcraft flags; Hidden is distinct from Concealed, and neither Hidden nor Lost creates scan triggers. The editor keeps such entries visible, with `L` and `H` badges. `V` marks virtual entries.
 
 **Virtual** removes the entry from the normal research map while keeping the research registered. It remains
 visible and editable in the editor. Turning Virtual off uses a nearby free spot if its current position is
 occupied by non-virtual research. The flag and any resulting move are saved and undone together.
+
+**AutoUnlock** automatically completes this research when Thaumcraft loads a player, even if its prerequisites
+are incomplete. This is not an "unlock when parents are completed" setting. Changing the checkbox only edits
+the research definition; rejoin the world for automatic completion to take effect. It supports undo/redo and saves:
+
+```zenscript
+ResearchEditor.flag("RESEARCH_KEY", "AutoUnlock", true);
+```
+
+Use `false` to disable it. Turning it off does not immediately remove the current player's completion.
+Thaumcraft normally omits AutoUnlock entries from saved completion data and grants them again on load, so an
+entry may become incomplete after disabling the flag and rejoining. Attached forbidden knowledge also applies
+when Thaumcraft grants the research; native Thaumcraft can award that warp again on subsequent loads.
 
 **Properties... → Forbidden knowledge** opens a number field for the warp amount attached to this research.
 Enter a non-negative whole number and choose **Apply** (or press Enter); **0** clears the amount.
