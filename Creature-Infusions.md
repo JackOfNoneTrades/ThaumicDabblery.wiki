@@ -49,16 +49,96 @@ different keys and ingredients.
 
 Custom recipes are appended after existing recipes. The first matching recipe wins; remove or change an
 earlier conflicting recipe if necessary. `setRecipe` and `removeRecipe` also accept custom keys. Editing
-a custom recipe preserves its input and output species. Duplicate `addRecipe` keys are rejected.
+a custom recipe preserves its input and output species, NBT settings and breach strength. Duplicate `addRecipe` keys are rejected.
 
-The output is a fresh creature with its own default attributes and the source's custom name. Source health,
-equipment, ownership, age, potion effects, existing infusions and other NBT are not copied. The new creature
+By default, the output is a fresh creature with its own default attributes and the source's custom name. Source health,
+equipment, ownership, age, potion effects, existing infusions and other NBT are not copied.
+You can explicitly set output NBT as described below. The new creature
 records this transformation's essentia cost and is marked persistent. This does not run natural-spawn
 initialization, such as random equipment or jockey generation.
 
 Undead inputs are enabled only for explicit custom recipes; native upgrades remain unavailable to undead
 mobs. Players, non-mob entities, golems, merchants/NPCs and Horizons-banned input classes are rejected.
 Output entities must be registered concrete mobs with a standard world constructor.
+
+### Require input NBT and customize output NBT
+
+After adding a custom transformation, optionally configure its entity tags:
+
+```zenscript
+CreatureInfusion.setEntityNBT(
+    "custom:pig_to_pigman",
+    {CustomName: "Subject"},
+    {CustomName: "Experiment", IsBaby: 1 as byte}
+);
+```
+
+`setEntityNBT(key, inputNBT, outputNBT)` applies to active `custom:` recipes. Both arguments are NBT compounds;
+use `{}` or `null` for no input requirements or no output overrides. Calling it again replaces both settings.
+
+- **Input:** every supplied tag must match. Nested compounds match only their supplied keys; unspecified tags
+  are ignored. Lists and arrays match exactly, including their order, and numeric tag types must match.
+  For example, use `1 as byte` for a byte tag, rather than the integer `1`.
+- **Output:** nested compounds merge into a fresh output mob's default NBT. Lists, arrays and scalar values
+  replace the corresponding tag. The source's custom name remains unless overridden with `CustomName`.
+  Other source data is not copied. Tags must be understood by the output mob's own NBT reader.
+
+The output's entity ID, UUID, position, rotation, motion, dimension and riding entity are controlled by the
+transformation. Output tags `id`, `UUIDMost`, `UUIDLeast`, `Pos`, `Rotation`, `Motion`, `Dimension` and `Riding`
+are rejected. The result remains persistent and records the transformation's essentia cost.
+
+NBT requirements are checked before the infusion starts. If they do not match, the vat tries the next recipe
+in the usual order. Existing recipes without these settings keep their previous behavior.
+
+### Explode the vat and release the result
+
+```zenscript
+CreatureInfusion.setBreach("custom:pig_to_pigman", 4.0);
+```
+
+`setBreach(key, strength)` applies to active `custom:` recipes. A positive strength enables breach completion;
+`0` disables it and leaves the result inside the vat normally. Strength must be finite and between 0 and 32.
+Existing recipes default to disabled.
+
+On completion, the result is constructed and its NBT applied first. Then, within the same server tick:
+
+1. The original occupant is detached and the vat is disassembled into its ordinary component blocks.
+2. Both central water blocks are removed.
+3. A normal terrain-damaging explosion occurs at the center of the former water chamber, without igniting fires.
+4. The new mob is spawned at the lower water block's position, after the explosion so the blast cannot damage it.
+
+The normal failure routine that kills the subject and releases flux is skipped. Explosion damage to the vat's
+component blocks and surroundings follows the chosen strength and normal explosion rules; a small blast need
+not destroy every component or provide enough clearance for a very large mob. The result is never left inside
+the vat for another infusion. Book icons remain independently configurable with `addPage`.
+
+Breach completion does **not** automatically prohibit taming, recapture, or further infusions. Configure those
+recipe restrictions separately with `blacklistInfusion` below.
+
+### Blacklist an infusion for a mob species
+
+```zenscript
+// Instilled Loyalty and Diamond Skin, respectively.
+CreatureInfusion.blacklistInfusion("Pig", "upgrade:7");
+CreatureInfusion.blacklistInfusion("Pig", "upgrade:4");
+
+// Native and custom transformations can also be blocked.
+CreatureInfusion.blacklistInfusion("Cow", "transform:Cow->ThaumicHorizons.ChocolateCow");
+CreatureInfusion.blacklistInfusion("Pig", "custom:pig_to_pigman");
+```
+
+`blacklistInfusion(mob, recipeKey)` takes a registered entity ID and an existing recipe key from
+`/mt creatureInfusions`. Register custom recipes before referring to their keys. It applies to all mobs of
+that **exact species**, regardless of how they were created; subclasses and other species are unaffected.
+Multiple calls can block multiple recipes or species. Repeating the same pair is harmless.
+
+The vat skips blocked recipes before consuming ingredients or essentia, and may select a different matching
+recipe. Restrictions survive `setRecipe` edits and removal/redefinition of the same key. Removing the blacklist
+call and reloading restores eligibility. Unknown entity IDs or recipe keys are rejected.
+
+This only restricts starting the specified vat infusion. It does not prevent capturing the creature, block
+unrelated taming systems, remove existing upgrades, or cancel an infusion already in progress. No breach setting
+is required to use the blacklist, and blacklisting a recipe does not remove its Thaumonomicon page.
 
 ### Choose the book icons
 
@@ -126,7 +206,8 @@ original differences between Horizons' displayed and actual costs. Pages deliber
 before an edit are left alone.
 
 Install the same scripts on the server and clients. An infusion already started in a vat keeps its captured
-recipe through a script reload; edits affect future infusions. Custom transformation outputs are saved with
+recipe through a script reload; edits affect future infusions. Output NBT and breach strength are captured
+when the infusion starts and saved with the vat. Custom transformation outputs are saved with
 the vat, so an infusion can finish after its script is removed or after a restart, including when MineTweaker/ModTweaker is absent. Thaumic
 Dabblery, Horizons and the output mob's mod must still be installed. If a saved output cannot be created, the
 source creature is retained and an error is logged; already paid ingredients and essentia are not refunded.
