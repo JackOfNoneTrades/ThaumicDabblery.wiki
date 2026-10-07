@@ -82,7 +82,8 @@ The file describes the final differences from the ordinary mod and script defini
 ordinary script operations finish. They become the editor's baseline. Declarations in
 `scripts/thaumicdabblery_research_editor.zs` apply afterward as editable overrides, regardless of alphabetical
 file ordering. Each batch supports occupied-position swaps. Both layers are reapplied on startup and script reload;
-reopening the editor continues editing the same final layout.
+reopening the editor continues editing the same final layout. Deferred tab removals run after both layers,
+as described below.
 
 To finish one batch and start another:
 
@@ -103,3 +104,34 @@ the full exception, paths and underlying reason are recorded in `logs/fml-client
 `.research-editor-<number>.tmp` filename is the temporary file used for safe saving, not a research ID.
 Older snapshots could leave script files open after reload, preventing Windows from replacing the editor script
 until the handle was released. Update to a snapshot containing the script-sync handle fix.
+
+
+## Removing tabs after editor changes
+
+Use `ResearchEditor.removeTab` when removing a tab that contains research you are moving with the editor:
+
+```zenscript
+import mods.thaumicdabblery.ResearchEditor;
+
+ResearchEditor.move("RESEARCH_TO_KEEP", "DESTINATION_TAB", 4, 2);
+ResearchEditor.removeTab("OLD_TAB");
+```
+
+The tab is removed after all editor declarations in both regular scripts and the managed editor file have
+been applied. Research moved to another tab survives. Research still on the removed tab is deleted, and
+incoming parent, hidden-parent and sibling links to those deleted entries are removed too. The position
+of the `removeTab` call within the script does not change this ordering.
+
+You can put `ResearchEditor.removeTab("OLD_TAB");` in a regular script while keeping the moves in
+`thaumicdabblery_research_editor.zs`. Subsequent editor saves retain the moves needed to preserve those
+entries, without copying the regular script's tab removal into the managed file. Removing the declarations
+and reloading restores the original tab and research.
+
+ModTweaker's existing `mods.thaumcraft.Research.removeTab` still removes the tab immediately during ordinary
+script execution. It cannot preserve entries whose moves are deferred until the editor declarations run.
+Replace that call with `ResearchEditor.removeTab` for this workflow.
+
+If ordinary ModTweaker scripts remove research, obsolete editor declarations for those confirmed deletions
+are skipped with a warning instead of rejecting unrelated edits. References to those entries in editor parent
+lists are also dropped. Unknown research keys, including typos, still produce errors. The next successful editor
+save leaves obsolete declarations out of the managed file; regular scripts are never rewritten.
