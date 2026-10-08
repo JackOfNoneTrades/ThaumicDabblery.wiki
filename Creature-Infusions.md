@@ -107,6 +107,10 @@ On completion, the result is constructed and its NBT applied first. Then, within
 3. A normal terrain-damaging explosion occurs at the center of the former water chamber, without igniting fires.
 4. The new mob is spawned at the lower water block's position, after the explosion so the blast cannot damage it.
 
+Glass-breaking and water sounds accompany the breach. The modified runic matrix above the vat is also
+broken; its item drops after the explosion so the blast cannot destroy it. This follows normal block-drop
+rules, including the `doTileDrops` game rule.
+
 The normal failure routine that kills the subject and releases flux is skipped. Explosion damage to the vat's
 component blocks and surroundings follows the chosen strength and normal explosion rules; a small blast need
 not destroy every component or provide enough clearance for a very large mob. The result is never left inside
