@@ -1,0 +1,12 @@
+Corpse Effigies growing or ready inside a Thaumic Horizons vat display a player's skin after that player binds to the Soul Beacon above it. This works automatically, without scripts.
+
+- If you are bound to that beacon, you see your own skin. Multiple players sharing a beacon each see themselves.
+- Other viewers see the skin of the most recent player to bind to the beacon.
+- The appearance is saved with the beacon and vat, survives world reloads, and stays on the body during self-infusion after the beacon is removed.
+- Consuming or destroying the body clears its saved appearance. A new effigy can inherit the beacon's last bound profile.
+
+Skin loading happens in the background. Until a skin is available, the normal effigy texture is shown. The renderer uses available player textures, including modern skin layouts and slim arms when supplied by the client's skin system. Minecraft 1.7.10's normal skin-format limitations still apply to its downloads.
+
+Existing beacons have no saved last-binder profile. A player already bound to one can still see their own skin; bind again to record an appearance for other viewers. Loose Corpse Effigy items keep their normal appearance.
+
+This is cosmetic: it does not change who can resurrect through the beacon, reserve a body for one player, or change infusions. Install Thaumic Dabblery on both the server and clients to save and synchronize the appearance. MineTweaker and ModTweaker are not needed for this feature.

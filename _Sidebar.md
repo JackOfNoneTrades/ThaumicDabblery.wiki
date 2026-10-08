@@ -9,6 +9,7 @@
 - [Equipped warp and runic shielding](Equipment-Stats)
 - [Thaumic Horizons self-infusion recipes](Self-Infusions)
 - [Thaumic Horizons creature infusion recipes](Creature-Infusions)
+- [Corpse Effigy player skins](Effigy-Skins)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
