@@ -14,6 +14,7 @@
 - [Thaumic Horizons creature infusion recipes](Creature-Infusions)
 - [Corpse Effigy player skins](Effigy-Skins)
 - [Vat creature tracking and rotation](Vat-Creatures)
+- [Planar Vortex recipes](Planar-Vortex)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
