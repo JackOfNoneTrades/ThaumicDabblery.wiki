@@ -40,3 +40,26 @@ A frame overrides body tracking. Head tracking can still look around the frame's
 The item is not consumed. Matching uses item ID and metadata, ignoring stack size and NBT; wildcard metadata is supported. Use `Vat.setRotationItem(null)` to disable frame controls. Removing a script and reloading restores earlier settings, including the default Zombie Brain.
 
 These controls only change rendering inside the vat. They do not run the creature's AI, alter infusion eligibility, or overwrite the released creature's orientation. Corpse Effigy skins and Soul Beacon binding continue to work normally.
+
+## Bobbing, height and size
+
+```zenscript
+// Global bobbing: amplitude in blocks, duration of one full cycle in ticks.
+Vat.setBobbing(0.10, 120);
+
+// Per-entity overrides take priority over the global setting.
+Vat.setBobbing("Pig", 0.20, 80);
+Vat.setBobbing("effigy", 0.05, 200);
+Vat.setBobbing("Zombie", 0, 120); // Stop bobbing for zombies.
+
+Vat.setYOffset("Pig", 0.25); // Raise the rendered pig by a quarter block.
+Vat.setScale("Pig", 0.75);   // Render at 75% of its usual size.
+```
+
+These settings replace Horizons' existing bobbing wave, rather than adding another wave. With no bobbing settings, the native motion remains unchanged (0.1-block amplitude, 360-tick cycle). An amplitude of zero removes the native bobbing. Amplitude is the distance from the middle to either extreme; a full cycle takes `periodTicks / 20` seconds at normal tick rate. Configured motion uses the shared world clock and partial ticks for smooth rendering.
+
+Global bobbing applies to suspended creatures and growing/ready/self-infusion effigies. An entity-specific override wins regardless of script order. The native dissolution animation remains unchanged. Loose sample items and player entities are excluded.
+
+Bobbing amplitude accepts 0 to 2 blocks, and the period accepts 2 to 72000 ticks. Y offset accepts -4 to 4 blocks (positive is up). Scale accepts 0.05 to 8; 1 is the usual size. Scaling uses the native model's rendering origin and can be combined with a Y offset to position it. Large values may extend the model beyond the glass.
+
+Height and size are per-entity settings, independent of head/body tracking and frame controls. All changes are visual only: creature position, hitbox, AI and released size are unchanged. Settings are synchronized from the server, and removing a script and reloading restores previous settings.
