@@ -15,6 +15,7 @@
 - [Corpse Effigy player skins](Effigy-Skins)
 - [Vat creature tracking and rotation](Vat-Creatures)
 - [Planar Vortex recipes](Planar-Vortex)
+- [Osmotic Enchanter enchantments](Osmotic-Enchanter)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
