@@ -51,6 +51,44 @@ client {
 The default is `true`. This is a local visual preference; it is not controlled by the server and does
 not change contraction, brightness changes, sound, or recipe timing.
 
+## Thaumonomicon recipe pages
+
+After registering a recipe, append its conversion page to any existing research:
+
+```zenscript
+PlanarVortex.addPage("MY_RESEARCH", "custom:diamond");
+
+// Optional item icon instead of the creature preview.
+PlanarVortex.addPage("MY_RESEARCH", "custom:zombie", <minecraft:rotten_flesh>);
+
+// Native conversions can also have pages.
+PlanarVortex.addPage("voidPutty", "builtin:void_putty");
+```
+
+The page shows the input and quantity, a vortex, the output, and any base vis costs.
+A wand above the vortex indicates that a right-click is required; hover it for the instruction.
+Automatic recipes have no activation label or wand icon. Free recipes omit the cost section. The diagram uses Thaumcraft's book
+arrows and the same animated texture as the stabilized Planar Vortex. Wand modifiers and player
+discounts still apply when crafting.
+Creature outputs show a 3D preview and their name (including a custom NBT name). Appearance NBT,
+such as a baby zombie, is applied to the preview. You can supply an item icon to override it.
+The optional icon changes only the display. It does not change the recipe or make that icon item
+a craftable output. Item tooltips retain their normal information; tagged
+inputs also show their required exact NBT, and creature outputs expose their configured NBT on hover.
+
+Pages refer to the recipe key, so `setCompletion` changes their displayed behavior and costs.
+`removeRecipe` also removes that recipe's attached conversion pages. If you remove and re-register
+a recipe, call `addPage` again. Reloading or removing the script undoes its page changes.
+
+A recipe can be displayed in several research entries, but cannot be added twice to the same one.
+The research and recipe must exist when `addPage` runs; removed recipes are rejected. All four
+`builtin:` keys listed below are supported. Native wisp pages show the random 1-4 output range;
+void golem pages explain that the golem is bound to the player who throws the powder.
+
+Existing text and recipe pages are preserved. To rebuild an entry entirely, call
+`mods.thaumcraft.Research.clearPages("MY_RESEARCH")` before adding the new pages.
+Adding a page does not impose a research requirement on the actual vortex recipe.
+
 ## Inputs and outputs
 
 Each recipe accepts **one input item type**, with a required quantity. Five iron ingots in the example make two diamonds and leave one ingot. Only complete batches are consumed. Separate dropped stacks are processed separately; they can combine through Minecraft's normal item merging. The vortex does not collect different ingredients into a multi-item recipe.
