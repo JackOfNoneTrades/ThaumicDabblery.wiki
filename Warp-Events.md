@@ -9,15 +9,19 @@ import mods.thaumcraft.WarpEvents;
 WarpEvents.register("weakness", 50, 100, [
     "effect @w 18 99 4",
     "playsound mob.endermen.stare @w ~ ~ ~"
-]);
+], "Your strength slips away...");
 
 WarpEvents.register("strong_weakness", 101, 1000, [
     "effect @w 18 120 6"
 ]);
 ```
 
-`register(name, minWarp, maxWarp, commands)` takes a unique, case-sensitive name, an inclusive
-warp range and a non-empty array of commands. Names accept letters, digits, `_`, `.`, `:` and `-`.
+`register(name, minWarp, maxWarp, commands, message)` takes a unique, case-sensitive name, an inclusive
+warp range, a non-empty array of commands and an **optional** message. The four-argument form
+continues to work unchanged. The message is literal text, shown once to the affected player
+before the commands, using Thaumcraft's dark-purple italic warp-message style. Omit it or pass
+`null`, `""` or whitespace to stay silent. This also applies when manually triggering an event.
+Names accept letters, digits, `_`, `.`, `:` and `-`.
 The minimum must be non-negative and the maximum must be at least the minimum. Duplicate names
 are rejected; the earlier definition remains active. Invalid definitions log a MineTweaker error.
 

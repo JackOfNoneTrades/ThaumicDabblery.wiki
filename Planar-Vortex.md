@@ -67,7 +67,7 @@ PlanarVortex.addPage("voidPutty", "builtin:void_putty");
 
 The page uses a vertical vortex diagram, like the stock smelting page: the input and quantity
 at the top, the output below the arrow, and aspect icons with their base vis costs underneath.
-A wand on the left, centered vertically beside the vortex, indicates that a right-click is required;
+A wand on the right, centered vertically beside the vortex, indicates that a right-click is required;
 hover it for the instruction.
 Automatic recipes have no activation label or wand icon. Free recipes omit the cost section.
 Wand modifiers and player discounts still apply when crafting.
