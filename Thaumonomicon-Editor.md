@@ -108,30 +108,41 @@ until the handle was released. Update to a snapshot containing the script-sync h
 
 ## Removing tabs after editor changes
 
-Use `ResearchEditor.removeTab` when removing a tab that contains research you are moving with the editor:
+Use the ordinary ModTweaker command:
 
 ```zenscript
+import mods.thaumcraft.Research;
 import mods.thaumicdabblery.ResearchEditor;
 
 ResearchEditor.move("RESEARCH_TO_KEEP", "DESTINATION_TAB", 4, 2);
-ResearchEditor.removeTab("OLD_TAB");
+Research.removeTab("OLD_TAB");
 ```
 
-The tab is removed after all editor declarations in both regular scripts and the managed editor file have
-been applied. Research moved to another tab survives. Research still on the removed tab is deleted, and
-incoming parent, hidden-parent and sibling links to those deleted entries are removed too. The position
-of the `removeTab` call within the script does not change this ordering.
+**Research moved out survives; research left inside is deleted.** Tab removal waits until research edits
+from both regular scripts and the managed editor file have been applied. The removal call can appear
+before or after the moves. Incoming parent, hidden-parent and sibling links to deleted entries are cleaned up.
+Removing an already missing tab does nothing.
 
-You can put `ResearchEditor.removeTab("OLD_TAB");` in a regular script while keeping the moves in
-`thaumicdabblery_research_editor.zs`. Subsequent editor saves retain the moves needed to preserve those
-entries, without copying the regular script's tab removal into the managed file. Removing the declarations
-and reloading restores the original tab and research.
+You can keep `Research.removeTab("OLD_TAB");` in a regular script while keeping the moves in
+`thaumicdabblery_research_editor.zs`. Editor saves retain the moves needed to preserve those entries,
+without copying the regular script's tab removal into the managed file. Removing the declarations and
+reloading restores the original tab, research and links.
 
-ModTweaker's existing `mods.thaumcraft.Research.removeTab` still removes the tab immediately during ordinary
-script execution. It cannot preserve entries whose moves are deferred until the editor declarations run.
-Replace that call with `ResearchEditor.removeTab` for this workflow.
+`ResearchEditor.removeTab(...)` remains a compatibility alias with the same behavior. New editor saves
+write `mods.thaumcraft.Research.removeTab(...)`; existing scripts do not need to be rewritten.
 
-If ordinary ModTweaker scripts remove research, obsolete editor declarations for those confirmed deletions
-are skipped with a warning instead of rejecting unrelated edits. References to those entries in editor parent
-lists are also dropped. Unknown research keys, including typos, still produce errors. The next successful editor
-save leaves obsolete declarations out of the managed file; regular scripts are never rewritten.
+### Removing and recreating a tab
+
+If a script calls `Research.addTab` after requesting removal of the same tab, the replacement tab survives.
+New research added to it is kept. Old research is deleted unless an editor move explicitly preserves it;
+the old and new tabs are treated separately even though they share a key. A move to the replacement tab
+itself can also preserve an old entry. If a new research reuses an old research key, edits target the new entry.
+A subsequent `removeTab` call requests removal of the replacement too.
+
+Tab removal now finishes at the end of script loading. Scripts that inspect categories midway through loading
+can still see tabs awaiting removal. No editor mode or configuration switch is required for this behavior.
+
+If an ordinary `Research.removeResearch` call deletes an entry, obsolete editor declarations for that entry
+are skipped with a warning instead of rejecting unrelated edits. References to it in editor parent lists are
+also dropped. Unknown research keys, including typos, still produce errors. The next successful editor save
+leaves obsolete declarations out of the managed file; regular scripts are never rewritten.
