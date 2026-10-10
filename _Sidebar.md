@@ -14,6 +14,7 @@
 - [Vat creature tracking and rotation](Vat-Creatures)
 - [Planar Vortex recipes](Planar-Vortex)
 - [Osmotic Enchanter enchantments](Osmotic-Enchanter)
+- [Witchery rite requirements](Witchery-Rites)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
