@@ -65,12 +65,13 @@ PlanarVortex.addPage("MY_RESEARCH", "custom:zombie", <minecraft:rotten_flesh>);
 PlanarVortex.addPage("voidPutty", "builtin:void_putty");
 ```
 
-The page shows the input and quantity, a vortex, the output, and any base vis costs.
-A wand above the vortex indicates that a right-click is required; hover it for the instruction.
-Automatic recipes have no activation label or wand icon. Free recipes omit the cost section. The diagram uses Thaumcraft's book
-arrows and the same animated texture as the stabilized Planar Vortex. Wand modifiers and player
-discounts still apply when crafting.
-Creature outputs show a 3D preview and their name (including a custom NBT name). Appearance NBT,
+The page uses a vertical vortex diagram, like the stock smelting page: the input and quantity
+at the top, the output below the arrow, and aspect icons with their base vis costs underneath.
+A wand on the left, centered vertically beside the vortex, indicates that a right-click is required;
+hover it for the instruction.
+Automatic recipes have no activation label or wand icon. Free recipes omit the cost section.
+Wand modifiers and player discounts still apply when crafting.
+Creature outputs show a 3D preview with their name on hover (including a custom NBT name). Appearance NBT,
 such as a baby zombie, is applied to the preview. You can supply an item icon to override it.
 The optional icon changes only the display. It does not change the recipe or make that icon item
 a craftable output. Item tooltips retain their normal information; tagged
