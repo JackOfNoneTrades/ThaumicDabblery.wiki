@@ -31,3 +31,15 @@ Works with GTNH and CurseForge ModTweaker. The command itself does not require M
 ```
 
 Toggles editing for the next time you open the Thaumonomicon. Requires MineTweaker, ModTweaker and a single-player world with cheats. Refused on servers and in worlds shared over LAN. See [Thaumonomicon editor](Thaumonomicon-Editor) for the controls and generated script file.
+
+## Trigger a custom warp event
+
+```text
+/td warp list
+/td warp trigger weakness [player]
+```
+
+Lists registered custom events or runs one immediately for yourself or a named online player.
+Requires permission level 2; the console must specify a player. Triggering bypasses natural warp
+checks without changing warp by itself. Commands inside the event still take effect normally.
+See [Custom warp events](Warp-Events) for scripting and configuration.
