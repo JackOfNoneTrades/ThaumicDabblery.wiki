@@ -29,6 +29,8 @@ rotating violet-white rays build and fade away completely, then it expands with 
 and releases the result. This also applies to native creature conversions and wand item retrieval.
 `instant` still means no wand is required; its output appears at the animation's release beat.
 Accepting ingredients for a wand recipe does not start the release animation until the wand is clicked.
+An opening sound plays at the start and fades out before expansion. A closing sound plays as the
+vortex expands. These replace the previous crafting and completion sounds for both native and custom recipes.
 
 Inputs and vis are consumed at the release beat, not when the animation starts. Repeated clicks during
 an active animation do not queue extra completions. You can select another hotbar slot, but the wand must remain in the clicking player's inventory. Disconnecting, removing that wand, losing stabilization or
