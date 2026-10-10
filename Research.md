@@ -84,6 +84,54 @@ Distribute the scripts through your normal client/server MineTweaker setup.
 The [complete demo script](https://github.com/JackOfNoneTrades/ThaumicDabblery/blob/master/tests/obfuscated/manual-furnace-pages.zs)
 adds a **Furnace Demo** tab with automatically unlocked **Baked Treats** research and the bowl-to-cookies recipe.
 
+### Mystical Construct pages
+
+Append a structure diagram with either GTNH or CurseForge ModTweaker:
+
+```zenscript
+import mods.thaumcraft.Research;
+import minetweaker.item.IItemStack;
+
+val empty = null as IItemStack;
+val stone = <minecraft:stone>;
+val layers = [
+    // Bottom layer: two rows, three columns.
+    [[stone, stone, stone], [stone, stone, stone]],
+    // Top layer, with empty cells in the middle.
+    [[stone, empty, stone], [stone, empty, stone]]
+] as IItemStack[][][];
+
+Research.addConstructPage("MY_RESEARCH", layers);
+Research.addConstructPage("MY_RESEARCH", layers, <minecraft:diamond>);
+Research.addConstructPage("MY_RESEARCH", layers, <Thaumcraft:WandCasting>, "aer 10, terra 5");
+```
+
+Each call appends one page. The research must exist first. These are **display-only diagrams**:
+they do not register multiblock detection, portal activation, item consumption or vis payment.
+The optional activation item is centered above the structure; hover it for its name and instruction.
+Pass `null` for that argument when displaying costs without an activation item. Costs are optional
+comma-separated aspect tags and positive amounts, matching other Thaumic Dabblery scripting APIs.
+
+The grid is `layers[layer][row][column]`, with layers supplied **bottom to top**. All layers must
+have the same number of rows, and every row must have the same number of columns. Each dimension
+can be 1 to 16. Use `null` for empty cells; completely empty structures are rejected.
+Cells and activation items must be single item stacks, with metadata and NBT supported.
+Wildcard metadata such as `<minecraft:red_flower:*>` cycles through the item's listed variants.
+In Minecraft 1.7.10, use `<minecraft:grass>` rather than `grass_block`.
+
+The book displays separated layers with item tooltips, liquid cells and automatic scaling to fit
+the page. Large structures become smaller. No blocks or entities are placed in the world, and
+Thaumic Horizons is not required. Optional aspect costs appear underneath the diagram.
+
+`/mt reload` undoes and reapplies these pages without duplicating them. Removing a call removes
+its page. The usual `Research.clearPages("MY_RESEARCH")` can be used before adding pages to
+replace an existing entry's contents. Invalid grids or missing research log a MineTweaker error.
+
+The [portal demo script](https://github.com/JackOfNoneTrades/ThaumicDabblery/blob/master/tests/obfuscated/construct-pages.zs)
+adds an automatically unlocked **Construct Demo → Portal Constructs** entry with three pages:
+Nether (obsidian and flint and steel), Aether (glowstone and a water bucket), and Twilight Forest
+(a flower-bordered water pool and a diamond). These diagrams need neither portal mod installed.
+
 ### Research tab appearance
 
 The display name, background, and icon of any existing Thaumonomicon category can be replaced without removing or
