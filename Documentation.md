@@ -20,6 +20,7 @@
 - [Witchery rite requirements](Witchery-Rites)
 - [Witches' Oven recipes](Witchery-Oven)
 - [Witches' Cauldron recipes](Witchery-Cauldron)
+- [Witches' Kettle recipes](Witchery-Kettle)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
