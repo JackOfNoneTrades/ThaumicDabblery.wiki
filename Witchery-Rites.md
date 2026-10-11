@@ -88,4 +88,4 @@ Install the scripts on the server; MineTweaker synchronizes them to connected cl
 
 Rites are still selected by Witchery's native ingredient matcher and registry order. Keep mandatory offerings distinctive. Giving several rites identical offerings can make them compete for the same inputs; removing all mandatory items can make a rite eligible on every activation.
 
-This integration edits existing rites. New rite effects, oven recipes and cauldron recipes are separate features.
+This integration edits existing rites. See [Witches' Oven recipes](Witchery-Oven) for oven customization. New rite effects and cauldron recipes are separate features.
