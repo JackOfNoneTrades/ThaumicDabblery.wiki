@@ -1,4 +1,4 @@
-Corpse Effigies growing or ready inside a Thaumic Horizons vat display a player's skin after that player binds to the Soul Beacon above it. This works automatically, without scripts.
+Revived Corpse Effigies inside a Thaumic Horizons vat display a player's skin after that player binds to the Soul Beacon above it. Unrevived effigies keep their original texture until revival completes. This works automatically, without scripts.
 
 - If you are bound to that beacon, you see your own skin. Multiple players sharing a beacon each see themselves.
 - Other viewers see the skin of the most recent player to bind to the beacon.
@@ -10,3 +10,5 @@ Skin loading happens in the background. Until a skin is available, the normal ef
 Existing beacons have no saved last-binder profile. A player already bound to one can still see their own skin; bind again to record an appearance for other viewers. Loose Corpse Effigy items keep their normal appearance.
 
 This is cosmetic: it does not change who can resurrect through the beacon, reserve a body for one player, or change infusions. Install Thaumic Dabblery on both the server and clients to save and synchronize the appearance. MineTweaker and ModTweaker are not needed for this feature.
+
+Revival completion sparkles are synchronized to nearby clients, including on dedicated servers. Essentia bubbles appear when essentia enters the vat; they are not a continuous revival animation.
