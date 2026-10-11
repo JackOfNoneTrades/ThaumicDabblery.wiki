@@ -16,6 +16,7 @@
 - [Osmotic Enchanter enchantments](Osmotic-Enchanter)
 - [Witchery rite requirements](Witchery-Rites)
 - [Witches' Oven recipes](Witchery-Oven)
+- [Witches' Cauldron recipes](Witchery-Cauldron)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
