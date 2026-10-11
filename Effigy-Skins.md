@@ -1,9 +1,9 @@
 Revived Corpse Effigies inside a Thaumic Horizons vat display a player's skin after that player binds to the Soul Beacon above it. Unrevived effigies keep their original texture until revival completes. This works automatically, without scripts.
 
 - If you are bound to that beacon, you see your own skin. Multiple players sharing a beacon each see themselves.
-- Other viewers see the skin of the most recent player to bind to the beacon.
+- Other viewers see the skin of the most recent player to bind to the beacon, provided that player is still bound there. Binding elsewhere clears that saved skin from the old beacon and its effigy when the vat next ticks, including after its chunk reloads. Other players still bound to the old beacon continue to see themselves.
 - The appearance is saved with the beacon and vat, survives world reloads, and stays on the body during self-infusion after the beacon is removed.
-- Consuming or destroying the body clears its saved appearance. A new effigy can inherit the beacon's last bound profile.
+- Consuming or destroying the body clears its saved appearance. A new effigy can inherit the beacon's last bound profile only while that player's binding still points there.
 
 Skin loading happens in the background. Until a skin is available, the normal effigy texture is shown. The renderer uses available player textures, including modern skin layouts and slim arms when supplied by the client's skin system. Minecraft 1.7.10's normal skin-format limitations still apply to its downloads.
 
