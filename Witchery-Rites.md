@@ -88,4 +88,4 @@ Install the scripts on the server; MineTweaker synchronizes them to connected cl
 
 Rites are still selected by Witchery's native ingredient matcher and registry order. Keep mandatory offerings distinctive. Giving several rites identical offerings can make them compete for the same inputs; removing all mandatory items can make a rite eligible on every activation.
 
-This integration edits existing rites. See [Witches' Oven recipes](Witchery-Oven), [Witches' Cauldron recipes](Witchery-Cauldron), [Witches' Kettle recipes](Witchery-Kettle) and [Witches' Distillery recipes](Witchery-Distillery) for crafting customization. New rite effects are a separate feature.
+This integration edits existing rites. See [Witches' Oven recipes](Witchery-Oven), [Witches' Cauldron recipes](Witchery-Cauldron), [Witches' Kettle recipes](Witchery-Kettle), [Witches' Distillery recipes](Witchery-Distillery), [Spinning Wheel recipes](Witchery-Spinning-Wheel) and [Brazier recipes](Witchery-Brazier) for crafting and burning customization. New rite effects are a separate feature.

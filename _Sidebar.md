@@ -19,6 +19,8 @@
 - [Witches' Cauldron recipes](Witchery-Cauldron)
 - [Witches' Kettle recipes](Witchery-Kettle)
 - [Witches' Distillery recipes](Witchery-Distillery)
+- [Spinning Wheel recipes](Witchery-Spinning-Wheel)
+- [Brazier recipes](Witchery-Brazier)
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
