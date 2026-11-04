@@ -137,6 +137,51 @@ adds an automatically unlocked **Construct Demo → Portal Constructs** entry wi
 Nether (obsidian and flint and steel), Aether (glowstone and a water bucket), and Twilight Forest
 (a flower-bordered water pool and a diamond). These diagrams need neither portal mod installed.
 
+### Cycling recipe pages
+
+Show several recipes on one page, switching once per second, like Thaumcraft's own Balanced Shard page.
+Works with GTNH and CurseForge ModTweaker:
+
+```zenscript
+import mods.thaumcraft.Research;
+
+Research.addCyclingCraftingPage("MY_RESEARCH", [<Thaumcraft:ItemBaubleBlanks:*>]);
+Research.addCyclingArcanePage("MY_RESEARCH", [<Thaumcraft:ItemResource:15>, <Thaumcraft:ItemResource:10>]);
+Research.addCyclingCruciblePage("MY_RESEARCH", [<Thaumcraft:ItemShard:6>]);
+Research.addCyclingInfusionPage("MY_RESEARCH", [ringOfAer, ringOfIgnis, ringOfAqua]);
+```
+
+Each call appends one page showing every recipe of that type whose **output** matches a listed item.
+Recipes appear grouped by the order of the list, then in registration order; a recipe matched twice is
+shown once. List one item to show all its alternative recipes, or several items for an "elemental"
+set of related recipes. Wrap a single item in brackets: `[<minecraft:stick>]`.
+
+- Wildcard metadata (`:*`) matches every variant of the item.
+- An item listed with NBT only matches outputs with exactly that NBT. Without NBT, any NBT matches.
+- Item counts in the list are ignored.
+
+The research must exist when the call runs. Recipes are collected after **all scripts have finished**,
+so page calls may come before or after the recipes they show, including recipes added or removed later
+by other scripts. This matters for GTNH CraftTweaker, which adds crafting recipes only after every script
+has run. If nothing matches by then, the page is removed with a MineTweaker error; a listed item without
+any recipe logs a warning.
+
+The book can only draw ordinary crafting recipes (including MineTweaker recipes and ore-dictionary recipes),
+shaped and shapeless arcane recipes, crucible recipes and item infusion recipes. Other recipe classes are
+skipped with a warning instead of showing an empty step. Examples are MineTweaker crafting recipes using
+`|` alternatives or `<*>`, wand assembly recipes, and Salis Arcana's order-independent Primal Charm recipe.
+
+Clicking an ingredient elsewhere in the book opens a cycling page that makes it, as for single-recipe pages.
+Existing links keep priority, except that an item with NBT opens the cycling page listing that exact NBT.
+Two cycling pages of different lengths can face each other: each now cycles through all its own recipes.
+
+`/mt reload` undoes and reapplies the pages without duplicates, and `Research.clearPages("MY_RESEARCH")`
+can be used first to replace an entry's pages. Pages are rebuilt from synchronized scripts on clients.
+
+The [demo script](https://github.com/JackOfNoneTrades/ThaumicDabblery/blob/master/tests/obfuscated/cycling-pages.zs)
+adds an automatically unlocked **Cycling Demo** tab: six elemental rings on one infusion page, the
+mundane baubles beside the six Balanced Shard recipes, and native and scripted Primal Charm recipes.
+
 ### Research tab appearance
 
 The display name, background, and icon of any existing Thaumonomicon category can be replaced without removing or
