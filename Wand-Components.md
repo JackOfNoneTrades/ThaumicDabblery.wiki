@@ -166,6 +166,40 @@ A zero bonus adds no Potency tooltip line, and Salis Arcana's obsolete native +1
 This is not a new Focal Manipulator upgrade and does not alter saved focus NBT. Foci that ignore Thaumcraft's
 Potency getter may not benefit; other addon bonuses and special casting behavior are outside this feature's scope.
 
+### Cap abilities
+
+Thaumcraft only lets wand cores have special abilities. These operations give caps their own Potency bonus and Vis
+regeneration, either with every core or only with specific cores:
+
+```zenscript
+// +1 Potency with any core, +3 instead with a silverwood core.
+WandComponents.setCapPotency("thaumium", 1);
+WandComponents.setCapPotency("thaumium", "silverwood", 3);
+
+// Void caps regenerate Perditio with any core, and Ordo instead with a greatwood core.
+WandComponents.setCapVisRegeneration("void", <aspect:perditio>, 20, 1.0, 50);
+WandComponents.setCapVisRegeneration("void", "greatwood", <aspect:ordo>, 10, 2.0, 100);
+
+// No cap regeneration with a silverwood core; reset removes that override again.
+WandComponents.disableCapVisRegeneration("void", "silverwood");
+WandComponents.resetCapVisRegeneration("void", "silverwood");
+```
+
+Caps and cores use the same IDs as the crafting cost operations above. A rule with a core ID applies only to wands,
+staffs and sceptres with that core, and **replaces** the cap's general rule for them; other cores keep the general
+rule. This lets a cap work differently, or only, with a particular core.
+
+- Cap Potency is added to the core's innate Potency (scripted or native) and the focus's own upgrades. It accepts
+  -32767 to 32767, and the total never drops below 0. `0` cancels a general bonus for one core.
+- Cap regeneration takes the same arguments and limits as core regeneration and runs **in addition** to the core's
+  regeneration, native or scripted. The cap's program is chosen whole: the per-core program if there is one,
+  otherwise the general one. Disabling stores an empty program, which blocks the general one for that core; reset
+  removes the rule.
+- Cap rules apply only to items built with a cap. Thaumic Bases and Thaumic Concilium bracelets are unaffected.
+
+Loose caps list their rules in tooltips, including per-core rules. Assembled items show the combined innate Potency
+and the cap's regeneration.
+
 ### Casting-item targeting and tooltips
 
 All casting operations above accept the same three target forms:
@@ -191,6 +225,29 @@ Concilium variants that require missing addons are not made available by these o
 Assembled-item capacity tooltips use the effective capacity. Scripted innate Potency and regeneration are shown on
 casting items and loose cores. Salis Arcana's loose-part numeric costs/capacities read the updated component values;
 its obsolete base-TC regeneration and +1 rune descriptions are removed when replaced by scripted abilities.
+
+## Cap ability hook for mod developers
+
+Thaumcraft lets a core run code every tick through `IWandRodOnUpdate`, but caps have no equivalent, which is why
+addon cap abilities are usually written into one particular core. Thaumic Dabblery adds the missing hook:
+
+```java
+import org.fentanylsolutions.thaumicdabblery.api.WandCapHooks;
+
+WandCapHooks.setOnUpdate("my_cap", (wand, player) -> {
+    // Runs for every wand, staff and sceptre with this cap, whatever its core.
+});
+```
+
+`WandCapHooks.setOnUpdate(capTag, handler)` takes Thaumcraft's own `IWandRodOnUpdate` and a cap tag as returned by
+`WandCap.getTag()`. The handler runs on the server every tick the item is in a player's inventory, right after the
+core's handler. Each cap has one handler; setting another replaces it, and `null` removes it. Items without a cap,
+such as bracelets, are skipped. The hook works regardless of the wand component stats feature toggle.
+
+Register during or after init. When Thaumic Dabblery is optional, call it from a class that only loads when
+`Loader.isModLoaded("thaumicdabblery")` is true. Builds are published to the
+[Angelic Maven](https://maven.angelic.industries/#/releases/org/fentanylsolutions/thaumicdabblery/ThaumicDabblery)
+as `org.fentanylsolutions.thaumicdabblery:ThaumicDabblery`.
 
 ## Salis Arcana bracelet replacement fix
 
