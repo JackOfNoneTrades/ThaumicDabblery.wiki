@@ -58,7 +58,8 @@ records this transformation's essentia cost and is marked persistent. This does 
 initialization, such as random equipment or jockey generation.
 
 Undead inputs are enabled only for explicit custom recipes; native upgrades remain unavailable to undead
-mobs. Players, non-mob entities, golems, merchants/NPCs and Horizons-banned input classes are rejected.
+mobs. Players, non-mob entities and inputs that Horizons excludes from infusion are rejected, unless the
+species is first permitted with [`allowTarget`](#allow-excluded-mobs-as-infusion-targets).
 Output entities must be registered concrete mobs with a standard world constructor.
 
 ### Require input NBT and customize output NBT
@@ -143,6 +144,30 @@ call and reloading restores eligibility. Unknown entity IDs or recipe keys are r
 This only restricts starting the specified vat infusion. It does not prevent capturing the creature, block
 unrelated taming systems, remove existing upgrades, or cancel an infusion already in progress. No breach setting
 is required to use the blacklist, and blacklisting a recipe does not remove its Thaumonomicon page.
+
+### Allow excluded mobs as infusion targets
+
+```zenscript
+CreatureInfusion.allowTarget("Ghast");
+CreatureInfusion.allowTarget("VillagerGolem");
+CreatureInfusion.allowTarget("Thaumcraft.Pech");
+```
+
+Thaumic Horizons refuses some mobs as vat infusion targets:
+
+- golems (iron golems, snow golems and Thaumcraft golems), villagers and other merchants or NPCs, and undead
+  mobs, together with every mob based on them;
+- Ghasts, Endermen, Witches, Blazes, Magma Cubes, Pechs and Wisps. Horizons checks this list backwards:
+  mobs based on these species are accepted, while plain Slimes are refused because Magma Cubes are listed.
+
+`allowTarget(mob)` takes a registered entity ID and lets that **exact species** receive creature infusions
+anyway: native upgrades, native and custom transformations, and Thaumic Horizons' creative Infusion Cheat.
+Allowing a species does not allow related ones; allowing `Slime` leaves `LavaSlime` excluded. Call it before
+an `addRecipe` that uses the mob as its input. Repeating a call is harmless. Removing the call and reloading
+restores Horizons' exclusion. Unknown entity IDs and non-mob entities are rejected; players cannot be allowed.
+
+Allowed mobs still follow `blacklistInfusion` and each recipe's normal conditions. For example, Instilled
+Loyalty only starts on mobs with AI tasks, which Ghasts do not have.
 
 ### Choose the book icons
 
