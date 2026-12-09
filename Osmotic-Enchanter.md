@@ -1,4 +1,4 @@
-Configure Thaumic Tinkerer's Osmotic Enchanter with MineTweaker scripts. Both CurseForge and GTNH ModTweaker are supported, with the original Thaumic Tinkerer 2.5-164 and the GTNH fork.
+Configure Thaumic Tinkerer's Osmotic Enchanter with MineTweaker scripts. Both CurseForge and GTNH ModTweaker are supported, with the original Thaumic Tinkerer 2.5-164 and the GTNH fork, including GTNH 2.13.x.
 
 ```zenscript
 import mods.thaumictinkerer.OsmoticEnchanter;
