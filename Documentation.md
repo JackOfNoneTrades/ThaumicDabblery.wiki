@@ -27,4 +27,5 @@
 - [Research edits, tabs and scan gates](Research)
 - [Thaumonomicon editor](Thaumonomicon-Editor)
 - [Focus upgrades](Focus-Upgrades)
+- [Portable Hole aiming](Portable-Hole)
 - [Debug commands](Debug-Commands)
